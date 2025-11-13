@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Mobile-friendly -->
+    <title>Custom Print Co. - High-Quality Printing on Hoodies, Pants & Caps</title>
+    <style>
+        body { font-family: 'Roboto', sans-serif; margin: 0; padding: 0; background: #f4f4f4; color: #333; }
+        header { background: #000; color: white; padding: 20px; text-align: center; }
+        .hero { background: url('images/hero-banner.jpg') no-repeat center/cover; height: 400px; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .hero h1 { font-size: 2.5em; margin: 0; }
+        .cta-button { background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 20px; display: inline-block; }
+        .products { padding: 40px; text-align: center; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .product { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        footer { background: #000; color: white; text-align: center; padding: 20px; }
+        .social-links a { margin: 0 10px; color: #007bff; text-decoration: none; }
+        @media (max-width: 768px) { .hero h1 { font-size: 2em; } .product-grid { grid-template-columns: 1fr; } } /* Mobile responsive */
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Custom Print Co.</h1>
+        <nav>
+            <a href="#products">Products</a> | <a href="#custom">Custom Design</a> | <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div>
+            <h1>Custom Printing for Hoodies, Pants & Caps</h1>
+            <p>Upload your design or choose from ours. High-quality, vibrant prints that last.</p>
+            <a href="#custom" class="cta-button">Start Customizing</a>
+        </div>
+    </section>
+    
+    <section id="products" class="products">
+        <h2>Our Products</h2>
+        <div class="product-grid">
+            <div class="product">
+                <img src="images/hoodie.jpg" alt="Custom Hoodie" style="width: 100%; border-radius: 5px;">
+                <h3>Hoodies</h3>
+                <p>Sizes: S-XXL | Colors: Black, White | Materials: Cotton, Fleece</p>
+                <a href="#custom" class="cta-button">Customize</a>
+            </div>
+            <!-- Repeat for Pants and Caps -->
+        </div>
+    </section>
+    
+    <section id="custom">
+        <h2>Custom Design</h2>
+        <form id="upload-form">
+            <label>Upload Design: <input type="file" id="design-upload" accept="image/*"></label><br>
+            <label>Size: <select><option>S</option><option>M</option><option>L</option></select></label><br>
+            <label>Color: <select><option>Black</option><option>White</option></select></label><br>
+            <label>Material: <select><option>Cotton</option><option>Polyester</option></select></label><br>
+            <button type="submit">Preview & Order</button>
+        </form>
+        <div id="preview"></div> <!-- JS will populate this -->
+    </section>
+    
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <form>
+            <input type="text" placeholder="Name"><br>
+            <input type="email" placeholder="Email"><br>
+            <textarea placeholder="Bulk inquiry details"></textarea><br>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+    
+    <footer>
+        <p>&copy; 2023 Custom Print Co. | Follow us:</p>
+        <div class="social-links">
+            <a href="https://facebook.com/yourpage">Facebook</a>
+            <a href="https://instagram.com/yourpage">Instagram</a>
+            <a href="https://twitter.com/yourpage">Twitter</a>
+        </div>
+    </footer>
+    
+    <script>
+        // Basic upload preview (expand with backend for real functionality)
+        document.getElementById('upload-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const file = document.getElementById('design-upload').files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('preview').innerHTML = `<img src="${e.target.result}" style="max-width: 300px;">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
